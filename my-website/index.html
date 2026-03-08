@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Cloudflare Website</title>
+  <link rel="stylesheet" href="styles.css" />
+  <script src="https://www.paypal.com/sdk/js?client-id=sb&currency=USD" defer></script>
+  <script src="https://www.google.com/recaptcha/api.js" async defer></script>
+  <script defer src="app.js"></script>
+</head>
+<body>
+  <div class="bg" aria-hidden="true">
+    <canvas id="particleCanvas"></canvas>
+  </div>
+
+  <aside class="sidebar">
+    <div class="brand">
+      <div class="brand__icon" aria-hidden="true">☁️</div>
+      <div class="brand__text">
+        <h1>My CloudSite</h1>
+        <p>Fast. Secure. Simple.</p>
+      </div>
+    </div>
+
+    <nav class="nav" aria-label="Primary">
+      <button class="nav__link active" data-target="home">Home</button>
+      <button class="nav__link" data-target="products">Products</button>
+      <button class="nav__link" data-target="download">Download</button>
+      <button class="nav__link" data-target="login">Login</button>
+    </nav>
+
+    <div class="sidebar__footer" aria-live="polite">
+      <div class="login-status" id="loginStatus">
+        Not signed in
+      </div>
+      <button class="btn btn--ghost" id="logoutBtn" hidden>Logout</button>
+    </div>
+  </aside>
+
+  <main class="content" id="content">
+    <section class="panel" id="home" data-panel>
+      <h2>Welcome</h2>
+      <p>Welcome to your Cloudflare-backed site. Use the sidebar to jump between pages.</p>
+      <p>This template uses a particle background similar to your reference image and a simple email login flow.</p>
+    </section>
+
+    <section class="panel" id="products" data-panel hidden>
+      <h2>Products</h2>
+      <p>Add product(s) to your cart and checkout using PayPal.</p>
+      <div class="cards" id="productCards">
+        <article class="card" data-product-id="impact-cc" data-price="10" data-stock="83">
+          <div class="card__header">
+            <h3>impact.cc</h3>
+            <span class="stock">Stock: <strong class="stock-value">83</strong></span>
+          </div>
+          <p>Secure your access with a flat fee of <strong>$10</strong>.</p>
+          <button class="btn add-to-cart-btn" type="button">Add to cart</button>
+        </article>
+      </div>
+
+      <div class="cart" id="cart" hidden>
+        <h3>Your cart</h3>
+        <div class="cart__items" id="cartItems"></div>
+        <div class="cart__footer">
+          <div class="cart__total">Total: <strong id="cartTotal">$0.00</strong></div>
+          <button class="btn" id="checkoutBtn" type="button">Checkout</button>
+        </div>
+      </div>
+    </section>
+
+    <div class="modal" id="checkoutModal" hidden role="dialog" aria-modal="true" aria-label="Checkout">
+      <div class="modal__panel">
+        <header class="modal__header">
+          <h3>Checkout</h3>
+          <button class="modal__close" type="button" aria-label="Close">✕</button>
+        </header>
+
+        <div class="modal__body">
+          <div class="checkout__summary" id="checkoutSummary">
+            <p>You are purchasing <strong>impact.cc</strong> for <strong>$10</strong>.</p>
+            <p class="checkout__stock" id="checkoutStock"></p>
+          </div>
+
+          <div class="captcha" id="captchaContainer">
+            <span id="captchaQuestion">Loading...</span>
+            <input id="captchaAnswer" type="text" inputmode="numeric" autocomplete="off" placeholder="Answer" />
+            <button class="btn" id="captchaVerify">Verify</button>
+            <div class="captcha__hint" id="captchaHint" aria-live="polite"></div>
+          </div>
+
+          <div class="g-recaptcha" data-sitekey="YOUR_RECAPTCHA_SITE_KEY"></div>
+
+          <div class="paypal" id="paypalContainer" hidden>
+            <div id="paypalButton"></div>
+            <div class="paypal__hint" id="paypalHint" aria-live="polite"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <section class="panel" id="download" data-panel hidden>
+      <h2>Download</h2>
+      <p>Coming soon! Stay tuned for downloads and resources.</p>
+    </section>
+
+    <section class="panel" id="login" data-panel hidden>
+      <h2>Login</h2>
+      <p>Enter your email to sign in. This is a demo login; no password required.</p>
+      <form id="loginForm" class="card card--form" autocomplete="off">
+        <label for="email">Email</label>
+        <input id="email" name="email" type="email" placeholder="you@example.com" required />
+        <button type="submit" class="btn">Sign In</button>
+      </form>
+      <div class="login__hint" id="loginHint" role="status"></div>
+    </section>
+  </main>
+</body>
+</html>

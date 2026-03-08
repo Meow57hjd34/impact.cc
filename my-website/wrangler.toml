@@ -1,0 +1,17 @@
+name = "my-website"
+main = "worker.js"
+compatibility_date = "2026-03-08"
+
+# Replace these with your Cloudflare account info.
+account_id = "YOUR_ACCOUNT_ID"
+workers_dev = true
+
+[vars]
+# These are required for PayPal + reCAPTCHA to work.
+PAYPAL_CLIENT_ID = "YOUR_PAYPAL_CLIENT_ID"
+PAYPAL_SECRET = "YOUR_PAYPAL_SECRET"
+RECAPTCHA_SECRET = "YOUR_RECAPTCHA_SECRET"
+
+[[kv_namespaces]]
+binding = "PRODUCT_STOCK"
+id = "YOUR_KV_NAMESPACE_ID"
